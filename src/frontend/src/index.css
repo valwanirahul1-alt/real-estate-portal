@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Italic-Variable.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Navy Blue + Gold Palette */
+    --background: 96 2% 98%;
+    --foreground: 220 55% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 55% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 55% 13%;
+
+    --primary: 220 55% 20%;
+    --primary-foreground: 45 90% 90%;
+
+    --secondary: 45 80% 52%;
+    --secondary-foreground: 220 55% 13%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 45 90% 55%;
+    --accent-foreground: 220 55% 13%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 220 55% 20%;
+
+    --radius: 0.5rem;
+
+    /* Custom brand tokens */
+    --navy: 220 55% 20%;
+    --navy-dark: 220 60% 12%;
+    --navy-light: 220 40% 30%;
+    --gold: 45 85% 52%;
+    --gold-light: 45 90% 65%;
+    --gold-dark: 40 80% 40%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+  .font-sans {
+    font-family: "Figtree", sans-serif;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--gold)),
+      oklch(var(--gold-light))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-navy-dark {
+    background-color: oklch(var(--navy-dark));
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 20, 60, 0.65) 0%,
+      rgba(8, 20, 60, 0.45) 40%,
+      rgba(8, 20, 60, 0.75) 100%
+    );
+  }
+}

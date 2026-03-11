@@ -1,0 +1,119 @@
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/assets/fonts/PlayfairDisplay-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/assets/fonts/PlusJakartaSans-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0.97 0.008 80;
+    --foreground: 0.18 0.015 260;
+    --card: 0.99 0.004 80;
+    --card-foreground: 0.18 0.015 260;
+    --popover: 0.99 0.004 80;
+    --popover-foreground: 0.18 0.015 260;
+    --primary: 0.62 0.13 55;
+    --primary-foreground: 0.99 0.004 80;
+    --secondary: 0.22 0.04 258;
+    --secondary-foreground: 0.97 0.008 80;
+    --muted: 0.93 0.012 75;
+    --muted-foreground: 0.5 0.02 260;
+    --accent: 0.60 0.11 38;
+    --accent-foreground: 0.99 0.004 80;
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.99 0.004 80;
+    --border: 0.88 0.015 75;
+    --input: 0.88 0.015 75;
+    --ring: 0.62 0.13 55;
+    --chart-1: 0.62 0.13 55;
+    --chart-2: 0.60 0.11 38;
+    --chart-3: 0.22 0.04 258;
+    --chart-4: 0.55 0.1 170;
+    --chart-5: 0.75 0.08 200;
+    --sidebar: 0.22 0.04 258;
+    --sidebar-foreground: 0.97 0.008 80;
+    --sidebar-primary: 0.62 0.13 55;
+    --sidebar-primary-foreground: 0.99 0.004 80;
+    --sidebar-accent: 0.3 0.05 258;
+    --sidebar-accent-foreground: 0.97 0.008 80;
+    --sidebar-border: 0.3 0.04 258;
+    --sidebar-ring: 0.62 0.13 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+.gold-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 3rem;
+  background: oklch(var(--primary));
+  flex-shrink: 0;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.1 0.02 260 / 0.55) 0%,
+    oklch(0.1 0.02 260 / 0.75) 60%,
+    oklch(0.08 0.02 260 / 0.9) 100%
+  );
+}
+
+.tab-content-enter {
+  animation: tabFadeIn 0.3s ease-out;
+}
+
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.inquiry-card {
+  position: relative;
+  border-left: 3px solid oklch(var(--primary));
+}
+
+.admin-reply-card {
+  background: oklch(var(--primary) / 0.08);
+  border: 1px solid oklch(var(--primary) / 0.3);
+}
+
+.brokerage-banner {
+  background: oklch(0.93 0.06 75);
+  border: 1px solid oklch(0.78 0.1 68);
+  color: oklch(0.28 0.05 55);
+}
